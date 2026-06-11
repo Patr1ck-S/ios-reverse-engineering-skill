@@ -1,0 +1,15 @@
+ios_analysis_out/
+*.ipa
+*.app/
+*.dSYM/
+*.idb
+*.i64
+*.til
+*.nam
+*.pyc
+__pycache__/
+.DS_Store
+.claude/
+.venv/
+venv/
+.env

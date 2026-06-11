@@ -1,0 +1,31 @@
+{
+  "name": "ios-reverse-engineering",
+  "version": "0.1.0",
+  "description": "Authorized iOS static reverse engineering skill for IPA, .app, Mach-O, framework, dylib, and dSYM analysis.",
+  "author": {
+    "name": "Patr1ck-S"
+  },
+  "license": "Apache-2.0",
+  "skills": [
+    {
+      "name": "ios-reverse-engineering",
+      "path": "skills/ios-reverse-engineering/SKILL.md"
+    },
+    {
+      "name": "ida-assisted-ios-analysis",
+      "path": "skills/ida-assisted-ios-analysis/SKILL.md"
+    }
+  ],
+  "commands": [
+    {
+      "name": "ios-reverse-engineering",
+      "description": "Run the authorized iOS static analysis workflow and generate analysis-report.md.",
+      "path": "commands/ios-decompile.md"
+    },
+    {
+      "name": "ida-ios-analyze",
+      "description": "Run optional IDA Pro MCP assisted iOS Mach-O or IDB analysis.",
+      "path": "commands/ida-ios-analyze.md"
+    }
+  ]
+}

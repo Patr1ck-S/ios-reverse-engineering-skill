@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+set -u
+
+status=0
+
+say() {
+  printf '%s\n' "$*"
+}
+
+check_command() {
+  local name="$1"
+  if command -v "$name" >/dev/null 2>&1; then
+    printf '[ok]      %-18s %s\n' "$name" "$(command -v "$name")"
+    return 0
+  fi
+  printf '[missing] %-18s not found in PATH\n' "$name"
+  return 1
+}
+
+say "IDA Pro MCP optional enhancement check"
+say
+
+if ! check_command ida-pro-mcp; then
+  status=2
+fi
+
+say
+say "IDA Pro environment:"
+if [ -n "${IDADIR:-}" ]; then
+  if [ -d "$IDADIR" ]; then
+    printf '[ok]      %-18s %s\n' "IDADIR" "$IDADIR"
+  else
+    printf '[warn]    %-18s set but directory does not exist: %s\n' "IDADIR" "$IDADIR"
+  fi
+else
+  printf '[missing] %-18s not set\n' "IDADIR"
+fi
+
+say
+say "Common IDA Pro locations:"
+found_ida_app=0
+paths=(
+  "/Applications/IDA Pro.app"
+  "/Applications/IDA Professional.app"
+  "/Applications/IDA Free.app"
+)
+existing_apps=()
+
+shopt -s nullglob
+for app in /Applications/IDA*.app; do
+  paths+=("$app")
+done
+shopt -u nullglob
+
+seen=""
+for path in "${paths[@]}"; do
+  case "$seen" in
+    *"|$path|"*) continue ;;
+  esac
+  seen="${seen}|$path|"
+  if [ -e "$path" ]; then
+    found_ida_app=1
+    existing_apps+=("$path")
+    printf '[ok]      app bundle         %s\n' "$path"
+  else
+    printf '[missing] app bundle         %s\n' "$path"
+  fi
+done
+
+say
+say "IDA command-line binaries:"
+ida_bins=()
+if [ -n "${IDADIR:-}" ] && [ -d "$IDADIR" ]; then
+  ida_bins+=("$IDADIR/idat64" "$IDADIR/idat" "$IDADIR/ida64" "$IDADIR/ida")
+fi
+ida_bins+=(
+  "/Applications/IDA Pro.app/Contents/MacOS/idat64"
+  "/Applications/IDA Pro.app/Contents/MacOS/idat"
+  "/Applications/IDA Pro.app/Contents/MacOS/ida"
+  "/Applications/IDA Professional.app/Contents/MacOS/idat64"
+  "/Applications/IDA Professional.app/Contents/MacOS/idat"
+  "/Applications/IDA Professional.app/Contents/MacOS/ida"
+)
+
+for app in "${existing_apps[@]}"; do
+  ida_bins+=(
+    "$app/Contents/MacOS/idat64"
+    "$app/Contents/MacOS/idat"
+    "$app/Contents/MacOS/ida64"
+    "$app/Contents/MacOS/ida"
+  )
+done
+
+found_ida_bin=0
+seen=""
+for bin in "${ida_bins[@]}"; do
+  case "$seen" in
+    *"|$bin|"*) continue ;;
+  esac
+  seen="${seen}|$bin|"
+  if [ -x "$bin" ]; then
+    found_ida_bin=1
+    printf '[ok]      ida binary         %s\n' "$bin"
+  fi
+done
+
+if [ "$found_ida_bin" -eq 0 ]; then
+  say "[missing] ida binary         no common IDA command-line binary found"
+fi
+
+say
+if [ "$status" -eq 0 ]; then
+  say "ida-pro-mcp is available. Claude Code can try the optional MCP server named 'ida'."
+else
+  say "ida-pro-mcp is not available. Base iOS static analysis still works without IDA."
+  say "Install mrexodia/ida-pro-mcp, or configure .mcp.json manually if you use another compatible IDA MCP command."
+fi
+
+if [ "$found_ida_app" -eq 0 ] && [ "$found_ida_bin" -eq 0 ]; then
+  say "IDA Pro was not found in common macOS locations. Set IDADIR if it is installed elsewhere."
+fi
+
+exit "$status"

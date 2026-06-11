@@ -1,0 +1,17 @@
+{
+  "name": "patr1ck-iosrev-skills",
+  "displayName": "Patr1ck iOS Reverse Engineering Skills",
+  "description": "Claude Code plugins for authorized iOS static reverse engineering and application inventory workflows.",
+  "plugins": [
+    {
+      "name": "ios-reverse-engineering",
+      "version": "0.1.0",
+      "description": "Analyze authorized IPA, .app, Mach-O, framework, dylib, and dSYM artifacts and optionally enrich Mach-O analysis with IDA Pro MCP.",
+      "category": "Security",
+      "source": {
+        "type": "local",
+        "path": "./plugins/ios-reverse-engineering"
+      }
+    }
+  ]
+}
