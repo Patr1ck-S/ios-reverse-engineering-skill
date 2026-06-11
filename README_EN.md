@@ -1,8 +1,8 @@
 # ios-reverse-engineering-skill
 
-Claude Code plugin repository for authorized iOS static reverse engineering.
+iOS Authorization Static Reverse Engineering Skill for Claude Code.
 
-The plugin analyzes IPA, `.app`, Mach-O, `.framework`, `.dylib`, and `.dSYM` artifacts. It extracts `Info.plist`, entitlements, Mach-O architectures, load commands, linked libraries, symbols, strings, Objective-C and Swift traces, embedded frameworks, URL schemes, associated domains, hardcoded URLs, domains, API paths, GraphQL hints, WebSocket hints, REST clues, and a structured Markdown report.
+The skill analyzes IPA, `.app`, Mach-O, `.framework`, `.dylib`, and `.dSYM` artifacts. It extracts `Info.plist`, entitlements, Mach-O architectures, load commands, linked libraries, symbols, strings, Objective-C and Swift traces, embedded frameworks, URL schemes, associated domains, hardcoded URLs, domains, API paths, GraphQL hints, WebSocket hints, REST clues, and a structured Markdown report.
 
 IDA Pro MCP support is optional. The base static analysis workflow does not require IDA and continues to run when IDA, IDB files, or `ida-pro-mcp` are unavailable.
 

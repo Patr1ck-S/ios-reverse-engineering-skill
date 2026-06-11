@@ -1,8 +1,8 @@
 # ios-reverse-engineering-skill
 
-面向 Claude Code 的 iOS 授权静态逆向分析插件仓库。
+面向 Claude Code 的 iOS 授权静态逆向分析 Skill。
 
-该插件用于在授权场景下分析 IPA、`.app`、Mach-O、`.framework`、`.dylib`、`.dSYM` 等 iOS 产物，并输出结构化报告。基础分析不依赖 IDA Pro；IDA Pro MCP 只是可选增强能力，没有安装 IDA 或 `ida-pro-mcp` 时，基础静态分析仍然可以正常运行。
+该 Skill 用于在授权场景下分析 IPA、`.app`、Mach-O、`.framework`、`.dylib`、`.dSYM` 等 iOS 产物，并输出结构化报告。基础分析不依赖 IDA Pro；IDA Pro MCP 只是可选增强能力，没有安装 IDA 或 `ida-pro-mcp` 时，基础静态分析仍然可以正常运行。
 
 ## 功能概览
 
